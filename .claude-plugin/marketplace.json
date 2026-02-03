@@ -1,0 +1,30 @@
+{
+  "name": "model-router-marketplace",
+  "description": "Marketplace for the Model Router plugin - intelligent AI model routing",
+  "version": "1.0.0",
+  "owner": {
+    "name": "Mike Morgenstern",
+    "email": "mike@example.com",
+    "url": "https://github.com/mikemorgenstern"
+  },
+  "plugins": [
+    {
+      "name": "model-router",
+      "source": ".",
+      "description": "Intelligent routing across AI models based on task type, budget, and availability",
+      "version": "1.0.0",
+      "featured": true,
+      "tags": ["productivity", "ai-tools", "routing", "ollama", "gemini", "codex"]
+    }
+  ],
+  "categories": {
+    "productivity": {
+      "name": "Productivity",
+      "description": "Tools to enhance your workflow"
+    },
+    "ai-tools": {
+      "name": "AI Tools",
+      "description": "Integrations with other AI services"
+    }
+  }
+}

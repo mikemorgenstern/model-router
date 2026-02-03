@@ -1,0 +1,51 @@
+{
+  "name": "model-router",
+  "description": "Intelligent routing across AI models based on task type, budget, and availability. Supports Claude, ChatGPT (Codex), Gemini, and Ollama.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Mike Morgenstern",
+    "url": "https://github.com/mikemorgenstern"
+  },
+  "repository": "https://github.com/mikemorgenstern/model-router",
+  "license": "MIT",
+  "keywords": [
+    "model-selection",
+    "routing",
+    "ollama",
+    "gemini",
+    "codex",
+    "chatgpt",
+    "budget",
+    "ai-tools"
+  ],
+  "categories": [
+    "productivity",
+    "ai-tools",
+    "workflow"
+  ],
+  "skills": [
+    "setup",
+    "help",
+    "recommend",
+    "status",
+    "configure",
+    "test",
+    "learn",
+    "update-models"
+  ],
+  "hooks": {
+    "session-start": {
+      "script": "scripts/session_start.sh",
+      "description": "Display model routing status at session start"
+    }
+  },
+  "config": {
+    "dataDir": "~/.model-router",
+    "configFile": "~/.model-router/config.yaml",
+    "trackingFile": "~/.model-router/tracking.jsonl",
+    "modelsFile": "~/.model-router/models.yaml"
+  },
+  "dependencies": {
+    "python": ">=3.9"
+  }
+}

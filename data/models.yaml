@@ -1,0 +1,294 @@
+# Model Router - Community Model Recommendations
+# Version: 1.0.0
+# Last updated: 2026-02-03
+# Submit updates: https://github.com/yourname/model-router/pulls
+#
+# This file contains research-backed recommendations for which AI model
+# to use for different task types. Community contributions welcome!
+
+version: "1.0.0"
+last_updated: "2026-02-03"
+
+# =============================================================================
+# TASK TYPES
+# =============================================================================
+# Each task type defines the best model for that category of work.
+# - best: Highest quality option
+# - runner_up: Good alternative
+# - budget: Cheapest option that still works well
+# =============================================================================
+
+task_types:
+  critical_code:
+    description: "Production code, security-critical, architecture decisions"
+    best: claude-opus-4.5
+    runner_up: claude-sonnet-4.5
+    budget: deepseek-r1-70b
+    notes: "SWE-bench 80.9% for Opus - best for real GitHub issues"
+
+  code_review:
+    description: "Code review, refactoring, general coding tasks"
+    best: claude-sonnet-4.5
+    runner_up: gpt-5.2
+    budget: gemini-flash
+    notes: "HumanEval 92% for Sonnet, strong agentic tool use"
+
+  reasoning:
+    description: "Complex reasoning, math, logic problems, algorithm design"
+    best: deepseek-r1-70b
+    runner_up: claude-opus-4.5
+    budget: llama-3.3-70b
+    notes: "GPQA 94.5%, MMLU 90.8% for DeepSeek R1"
+
+  math_logic:
+    description: "Mathematical proofs, calculations, formal logic"
+    best: deepseek-r1-70b
+    runner_up: claude-opus-4.5
+    budget: llama-3.3-70b
+    notes: "MATH-500: 86.7% for DeepSeek R1"
+
+  simple_edits:
+    description: "Typo fixes, formatting, quick changes"
+    best: gemini-flash
+    runner_up: claude-haiku-4.5
+    budget: llama-3.3-70b
+    notes: "Speed > quality for simple tasks"
+
+  bulk_operations:
+    description: "Batch processing, data extraction, mass operations"
+    best: gemini-flash
+    runner_up: llama-3.3-70b
+    budget: claude-haiku-4.5
+    notes: "Cost efficiency critical - 40x cheaper than Opus"
+
+  writing:
+    description: "Documentation, emails, general writing"
+    best: claude-sonnet-4.5
+    runner_up: gpt-5.2
+    budget: llama-3.3-70b
+    notes: "Claude excels at nuanced writing"
+
+  analysis:
+    description: "Data analysis, research, summarization"
+    best: claude-sonnet-4.5
+    runner_up: gemini-3-pro
+    budget: gemini-flash
+    notes: "Good balance of quality and context length"
+
+# =============================================================================
+# MODELS
+# =============================================================================
+# Model definitions with provider, subscription requirements, and CLI access.
+# =============================================================================
+
+models:
+  # --- Anthropic (Claude) ---
+  claude-opus-4.5:
+    provider: anthropic
+    model_id: claude-opus-4-5-20251101
+    subscription: claude_pro
+    cli: null  # Uses Claude Code directly
+    cost_tier: expensive
+    cost_per_1m:
+      input: 15.00
+      output: 75.00
+    benchmarks:
+      swe_bench: 80.9
+      humaneval: 90.0
+    notes: "Best for critical production code"
+
+  claude-sonnet-4.5:
+    provider: anthropic
+    model_id: claude-sonnet-4-5-20250929
+    subscription: claude_pro
+    cli: null
+    cost_tier: moderate
+    cost_per_1m:
+      input: 3.00
+      output: 15.00
+    benchmarks:
+      humaneval: 92.0
+      swe_bench: 72.0
+    notes: "Best balance of quality and cost"
+
+  claude-haiku-4.5:
+    provider: anthropic
+    model_id: claude-haiku-4-5-20250929
+    subscription: claude_pro
+    cli: null
+    cost_tier: cheap
+    cost_per_1m:
+      input: 0.25
+      output: 1.25
+    notes: "Fast and cheap for simple tasks"
+
+  # --- OpenAI (ChatGPT) ---
+  gpt-5.2:
+    provider: openai
+    model_id: gpt-5.2
+    subscription: chatgpt_plus
+    cli: codex
+    cli_command: "codex exec -m gpt-5.2"
+    cost_tier: moderate
+    cost_per_1m:
+      input: 2.50
+      output: 10.00
+    benchmarks:
+      humaneval: 91.0
+    notes: "Included with ChatGPT Plus, use via Codex CLI"
+
+  gpt-5.2-codex:
+    provider: openai
+    model_id: gpt-5.2-codex
+    subscription: chatgpt_plus
+    cli: codex
+    cli_command: "codex exec -m gpt-5.2-codex"
+    cost_tier: moderate
+    notes: "Code-optimized variant, slower but more thorough"
+
+  # --- Google (Gemini) ---
+  gemini-3-pro:
+    provider: google
+    model_id: gemini-3-pro-preview
+    subscription: google_ai_pro
+    cli: gemini
+    cli_command: "gemini -y -m gemini-3-pro-preview"
+    cost_tier: moderate
+    benchmarks:
+      lmarena_elo: 1501
+      gpqa: 91.9
+      swe_bench: 76.2
+    notes: "Highest LMArena Elo, excellent for coding and vision"
+
+  gemini-flash:
+    provider: google
+    model_id: gemini-3-flash-preview
+    subscription: google_ai_pro
+    cli: gemini
+    cli_command: "gemini -y -m gemini-3-flash-preview"
+    cost_tier: cheap
+    cost_per_1m:
+      input: 0.075
+      output: 0.30
+    notes: "40x cheaper than Opus, great for bulk work"
+
+  # --- Ollama (Local/Free) ---
+  deepseek-r1-70b:
+    provider: ollama
+    model_id: deepseek-r1:70b
+    subscription: null  # Free, local
+    cli: null  # Direct Ollama API
+    cost_tier: free
+    memory_gb: 42
+    benchmarks:
+      humaneval: 96.1
+      gpqa: 94.5
+      mmlu: 90.8
+      math_500: 86.7
+    notes: "Best free model for reasoning and coding"
+
+  llama-3.3-70b:
+    provider: ollama
+    model_id: llama3.3:70b
+    subscription: null
+    cli: null
+    cost_tier: free
+    memory_gb: 42
+    benchmarks:
+      humaneval: 88.4
+      mmlu: 86.0
+    notes: "Great all-rounder, free local model"
+
+  qwen-2.5-32b:
+    provider: ollama
+    model_id: qwen2.5:32b
+    subscription: null
+    cli: null
+    cost_tier: free
+    memory_gb: 18
+    benchmarks:
+      humaneval: 85.0
+      mmlu: 82.0
+    notes: "Smaller model, runs alongside other work"
+
+# =============================================================================
+# SUBSCRIPTIONS
+# =============================================================================
+# Subscription definitions for routing decisions.
+# =============================================================================
+
+subscriptions:
+  claude_pro:
+    name: "Claude Pro"
+    price_monthly: 20.00
+    provider: anthropic
+    includes_models:
+      - claude-opus-4.5
+      - claude-sonnet-4.5
+      - claude-haiku-4.5
+    cli_tool: null
+    notes: "Required for Claude Code"
+
+  chatgpt_plus:
+    name: "ChatGPT Plus"
+    price_monthly: 20.00
+    provider: openai
+    includes_models:
+      - gpt-5.2
+      - gpt-5.2-codex
+    cli_tool: codex
+    cli_install: "npm install -g @openai/codex"
+    cli_auth: "codex auth"
+    notes: "Includes Codex CLI for terminal access"
+
+  google_ai_pro:
+    name: "Google AI Pro"
+    price_monthly: 20.00
+    provider: google
+    includes_models:
+      - gemini-3-pro
+      - gemini-flash
+    cli_tool: gemini
+    cli_install: "npm install -g @anthropic-ai/gemini-cli"
+    cli_auth: "gemini auth"
+    notes: "Includes Gemini CLI for terminal access"
+
+# =============================================================================
+# COST TIERS
+# =============================================================================
+# Used for routing decisions based on budget preferences.
+# =============================================================================
+
+cost_tiers:
+  free:
+    description: "Local Ollama models - no cost"
+    priority: 1  # Highest priority when budget-conscious
+  cheap:
+    description: "< $1 per 1M tokens"
+    priority: 2
+  moderate:
+    description: "$1-20 per 1M tokens"
+    priority: 3
+  expensive:
+    description: "> $20 per 1M tokens"
+    priority: 4  # Lowest priority when budget-conscious
+
+# =============================================================================
+# RESEARCH SOURCES
+# =============================================================================
+# Citations for benchmark data.
+# =============================================================================
+
+research_sources:
+  - name: "HumanEval Coding Benchmark"
+    url: "https://huggingface.co/blog/Laser585/claude-4-benchmarks"
+  - name: "SWE-bench Real GitHub Issues"
+    url: "https://www.anthropic.com/news/claude-3-5-sonnet"
+  - name: "MMLU Knowledge Benchmark"
+    url: "https://www.siliconflow.com/articles/benchmark"
+  - name: "DeepSeek R1 Technical Report"
+    url: "https://arxiv.org/html/2501.12948v1"
+  - name: "Llama 3.3 70B Stats"
+    url: "https://llm-stats.com/models/llama-3.3-70b-instruct"
+  - name: "LMArena Elo Rankings"
+    url: "https://lmarena.ai/"
